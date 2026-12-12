@@ -1,0 +1,35 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: restrict-image-registry
+  annotations:
+    policies.kyverno.io/title: Restrict Image Registry
+    policies.kyverno.io/category: Supply Chain Security
+    policies.kyverno.io/severity: high
+    policies.kyverno.io/description: >-
+      Chỉ cho phép pull image từ ghcr.io/hwuxfuoc/*.
+      Image từ registry khác sẽ bị từ chối tại admission.
+spec:
+  validationFailureAction: Audit  # đổi thành Enforce sau khi verify
+  background: true
+  rules:
+    - name: check-image-registry
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+              namespaces:
+                - "sentraops-*"
+      validate:
+        message: >-
+          Image phải từ ghcr.io/hwuxfuoc/*.
+          Image '{{ request.object.spec.containers[].image }}' không được phép.
+        foreach:
+          - list: request.object.spec.containers
+            deny:
+              conditions:
+                any:
+                  - key: "{{ element.image }}"
+                    operator: NotEquals
+                    value: "ghcr.io/hwuxfuoc/*"
