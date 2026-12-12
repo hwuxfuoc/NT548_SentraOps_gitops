@@ -13,7 +13,7 @@ spec:
     - from:
         - podSelector:
             matchLabels:
-              app: sentraops-app
+              app: sentraops
       ports:
         - protocol: TCP
           port: 11434
