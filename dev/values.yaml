@@ -1,3 +1,19 @@
 image:
   repository: ghcr.io/hwuxfuoc/sentraops-app
-  tag: "latest"  # CD pipeline tự cập nhật thành git SHA sau mỗi merge vào main
+  tag: "latest"  # CD pipeline tự cập nhật thành SHA
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 8000
+  nodePort: 30080
+
+resources:
+  limits:
+    cpu: 300m
+    memory: 192Mi   # dev dùng ít nhất
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+replicaCount: 1
