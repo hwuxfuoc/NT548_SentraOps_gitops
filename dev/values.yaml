@@ -1,3 +1,19 @@
 image:
   repository: ghcr.io/hwuxfuoc/sentraops-app
   tag: "fcd3a9a6545dcd6ad3170905cdc81e5018bada65"
+
+service:
+  type: NodePort
+  port: 80
+  targetPort: 8000
+  nodePort: 30080
+
+resources:
+  limits:
+    cpu: 300m
+    memory: 192Mi   # dev dùng ít nhất
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+replicaCount: 1
