@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/hwuxfuoc/sentraops-app
-  tag: "latest"  # cập nhật thủ công, sau khi approved ở staging
+  tag: "fcd3a9a6545dcd6ad3170905cdc81e5018bada65"
 
 service:
   type: NodePort
