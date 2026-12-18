@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/hwuxfuoc/sentraops-app
-  tag: "6807d6a3471dbe7bca3507843a95ba45ad996fb1"
+  tag: "3f9a598d00387f1c0be527b06759440f1527741f"
 
 service:
   type: NodePort
